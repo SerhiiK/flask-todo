@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="bg-white rounded-lg shadow-md p-6">
+    <h1 class="text-3xl font-bold text-gray-800 mb-8 text-center">Simple Todo List</h1>
+    
+    <!-- Add Todo Form -->
+    <form hx-post="/add-todo" 
+          hx-target="#todo-container" 
+          hx-swap="innerHTML"
+          hx-on::after-request="this.reset()"
+          class="mb-6">
+        <div class="flex gap-2">
+            <input type="text" 
+                   name="text" 
+                   placeholder="Add a new todo..." 
+                   required
+                   class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+            <button type="submit" 
+                    class="px-6 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors">
+                Add
+            </button>
+        </div>
+    </form>
+
+    <!-- Todo Container -->
+    <div id="todo-container">
+        {% if todos %}
+            <div id="todo-list" class="space-y-2">
+                {% for todo in todos %}
+                    {% include 'todo_item.html' %}
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="text-center py-12 text-gray-500">
+                <svg class="mx-auto h-12 w-12 text-gray-400 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                </svg>
+                <p class="text-lg">No todos yet. Add one above to get started!</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
